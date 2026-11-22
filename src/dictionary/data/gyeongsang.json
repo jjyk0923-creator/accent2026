@@ -168,5 +168,119 @@
       "license": "project-owned"
     },
     "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-013",
+    "region": "gyeongsang",
+    "form": "옴마",
+    "kind": "word",
+    "standard": "엄마",
+    "en": "mom",
+    "nuance": "어머니를 부르는 경상 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-014",
+    "region": "gyeongsang",
+    "form": "머스마",
+    "kind": "word",
+    "standard": "사내아이",
+    "en": "boy",
+    "nuance": "남자아이를 가리키는 말. 친근한 느낌.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-015",
+    "region": "gyeongsang",
+    "form": "우째",
+    "kind": "word",
+    "standard": "어떻게",
+    "en": "how",
+    "nuance": "\"어떻게\"의 경상 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-016",
+    "region": "gyeongsang",
+    "form": "우짜노",
+    "kind": "word",
+    "standard": "어쩌나",
+    "en": "what should I do?",
+    "nuance": "난감하거나 걱정될 때.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-017",
+    "region": "gyeongsang",
+    "form": "정구지",
+    "kind": "word",
+    "standard": "부추",
+    "en": "chives",
+    "nuance": "채소 이름. 지역에 따라 부르는 말이 달라요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-018",
+    "region": "gyeongsang",
+    "form": "문디",
+    "kind": "word",
+    "standard": "친구야 / 이 녀석아",
+    "en": "you rascal (affectionate)",
+    "nuance": "친한 사이에서 애칭처럼 쓰지만 원래는 비하에서 온 말이라 낯선 사람에게 쓰면 실례예요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-019",
+    "region": "gyeongsang",
+    "form": "쪼매",
+    "kind": "word",
+    "standard": "조금",
+    "en": "a little",
+    "nuance": "\"조금\"의 경상 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-020",
+    "region": "gyeongsang",
+    "form": "심더",
+    "kind": "ending",
+    "standard": "~습니다",
+    "en": "(polite ending)",
+    "nuance": "공손한 평서·응답 어미. 퉁명스러워 보여도 존댓말이에요.",
+    "warmth": 3,
+    "formality": 4,
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
   }
 ]

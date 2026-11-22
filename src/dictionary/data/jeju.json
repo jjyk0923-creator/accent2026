@@ -166,5 +166,149 @@
       "license": "project-owned"
     },
     "confidence": "medium"
+  },
+  {
+    "id": "jeju-013",
+    "region": "jeju",
+    "form": "맹심헙서",
+    "kind": "word",
+    "standard": "조심하세요",
+    "en": "be careful",
+    "nuance": "걱정하는 마음을 담은 당부.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-014",
+    "region": "jeju",
+    "form": "고생했수다",
+    "kind": "word",
+    "standard": "고생하셨어요",
+    "en": "thank you for your hard work",
+    "nuance": "수고를 알아주는 따뜻한 인사.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-015",
+    "region": "jeju",
+    "form": "수광",
+    "kind": "ending",
+    "standard": "~어요? (정중한 의문)",
+    "en": "~? (polite question)",
+    "nuance": "\"어디 감수광?\" = 어디 가세요?",
+    "warmth": 4,
+    "formality": 4,
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-016",
+    "region": "jeju",
+    "form": "할망",
+    "kind": "word",
+    "standard": "할머니",
+    "en": "grandma",
+    "nuance": "제주에서 할머니를 부르는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-017",
+    "region": "jeju",
+    "form": "하르방",
+    "kind": "word",
+    "standard": "할아버지",
+    "en": "grandpa",
+    "nuance": "\"돌하르방\"의 그 하르방. 할아버지를 뜻해요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-018",
+    "region": "jeju",
+    "form": "강생이",
+    "kind": "word",
+    "standard": "강아지",
+    "en": "puppy",
+    "nuance": "\"강아지\"의 제주 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-019",
+    "region": "jeju",
+    "form": "고냉이",
+    "kind": "word",
+    "standard": "고양이",
+    "en": "cat",
+    "nuance": "\"고양이\"의 제주 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-020",
+    "region": "jeju",
+    "form": "마씸",
+    "kind": "ending",
+    "standard": "~요",
+    "en": "(polite particle)",
+    "nuance": "존댓말을 만드는 말끝. \"맞아마씸\" = 맞아요.",
+    "warmth": 4,
+    "formality": 3,
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-021",
+    "region": "jeju",
+    "form": "혼디",
+    "kind": "word",
+    "standard": "함께",
+    "en": "together",
+    "nuance": "\"혼디 갑서\" = 같이 가세요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-022",
+    "region": "jeju",
+    "form": "호썰",
+    "kind": "word",
+    "standard": "조금",
+    "en": "a little",
+    "nuance": "\"호썰만\" = 조금만.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
   }
 ]

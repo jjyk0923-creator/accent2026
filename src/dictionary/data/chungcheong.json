@@ -166,5 +166,91 @@
       "license": "project-owned"
     },
     "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-013",
+    "region": "chungcheong",
+    "form": "는겨",
+    "kind": "ending",
+    "standard": "~는 거야? / ~는 거야",
+    "en": "is it that ~?",
+    "nuance": "되묻거나 확인하는 느긋한 어미.",
+    "warmth": 3,
+    "formality": 2,
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-014",
+    "region": "chungcheong",
+    "form": "씨잘데기",
+    "kind": "word",
+    "standard": "쓸데",
+    "en": "use / point",
+    "nuance": "\"씨잘데기 없다\" = 쓸데없다.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-015",
+    "region": "chungcheong",
+    "form": "하슈",
+    "kind": "word",
+    "standard": "하세요",
+    "en": "please do",
+    "nuance": "부드러운 권유. 말이 느려서 재촉하는 느낌은 아니에요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-016",
+    "region": "chungcheong",
+    "form": "가슈",
+    "kind": "word",
+    "standard": "가세요",
+    "en": "please go",
+    "nuance": "부드러운 권유.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-017",
+    "region": "chungcheong",
+    "form": "먹었슈",
+    "kind": "word",
+    "standard": "먹었어요",
+    "en": "ate (polite)",
+    "nuance": "과거형 존댓말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-018",
+    "region": "chungcheong",
+    "form": "괜찮여",
+    "kind": "word",
+    "standard": "괜찮아",
+    "en": "it's okay",
+    "nuance": "\"괜찮아\"의 충청 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
   }
 ]

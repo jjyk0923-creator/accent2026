@@ -172,5 +172,131 @@
       "license": "project-owned"
     },
     "confidence": "medium"
+  },
+  {
+    "id": "jeolla-013",
+    "region": "jeolla",
+    "form": "오지게",
+    "kind": "word",
+    "standard": "엄청나게",
+    "en": "a lot / insanely",
+    "nuance": "강조 부사. 좋은 뜻 나쁜 뜻 모두에 써요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-014",
+    "region": "jeolla",
+    "form": "그랑께",
+    "kind": "word",
+    "standard": "그러니까",
+    "en": "that's why / exactly",
+    "nuance": "맞장구치거나 이유를 이을 때 쓰는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-015",
+    "region": "jeolla",
+    "form": "긍께",
+    "kind": "word",
+    "standard": "그러니까",
+    "en": "so / that's why",
+    "nuance": "\"그랑께\"와 같은 뜻의 줄임말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-016",
+    "region": "jeolla",
+    "form": "여그",
+    "kind": "word",
+    "standard": "여기",
+    "en": "here",
+    "nuance": "\"여기\"의 전라 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-017",
+    "region": "jeolla",
+    "form": "거그",
+    "kind": "word",
+    "standard": "거기",
+    "en": "there",
+    "nuance": "\"거기\"의 전라 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-018",
+    "region": "jeolla",
+    "form": "즈그",
+    "kind": "word",
+    "standard": "자기네 / 저희",
+    "en": "their own / they",
+    "nuance": "자기 쪽 사람을 가리키는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-019",
+    "region": "jeolla",
+    "form": "고것",
+    "kind": "word",
+    "standard": "그것",
+    "en": "that one",
+    "nuance": "\"그것\"을 귀엽게 줄인 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-020",
+    "region": "jeolla",
+    "form": "요것",
+    "kind": "word",
+    "standard": "이것",
+    "en": "this one",
+    "nuance": "\"이것\"을 귀엽게 줄인 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-021",
+    "region": "jeolla",
+    "form": "어쩐다요",
+    "kind": "word",
+    "standard": "어떻게 해요",
+    "en": "what should I do?",
+    "nuance": "걱정하거나 안타까워하는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
   }
 ]
