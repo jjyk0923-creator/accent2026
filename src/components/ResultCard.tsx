@@ -1,5 +1,6 @@
 import type { TranslationResult } from '@/translate/schema';
 import { REGION_LABELS } from './regionLabels';
+import { ShareButton } from './ShareButton';
 
 function Meter({ label, value }: { label: string; value: number }) {
   return (
@@ -22,7 +23,7 @@ function RegionLine({ result }: { result: TranslationResult }) {
   return null;
 }
 
-export function ResultCard({ result }: { result: TranslationResult }) {
+export function ResultCard({ result, original }: { result: TranslationResult; original?: string }) {
   return (
     <article className="card">
       <RegionLine result={result} />
@@ -70,6 +71,8 @@ export function ResultCard({ result }: { result: TranslationResult }) {
           <p>{result.caution}</p>
         </section>
       )}
+
+      {original && <ShareButton original={original} result={result} />}
     </article>
   );
 }

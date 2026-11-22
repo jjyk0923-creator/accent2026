@@ -29,3 +29,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .error { margin-top: 12px; padding: 12px; border: 1px solid #c0392b; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .error p { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.region-badge { display: inline-block; font-size: 0.85rem; padding: 2px 10px; border-radius: 999px; background: rgba(217, 98, 43, 0.12); }
+.share-offscreen { position: fixed; left: -10000px; top: 0; pointer-events: none; }
+.share-card { width: 320px; padding: 24px; border-radius: 20px; background: #fff3e4; color: #2b2118; display: grid; gap: 10px; font-family: inherit; }
+.share-card p { margin: 0; }
+.share-original { color: #7a6a5b; }
+.share-easy { font-size: 1.2rem; font-weight: 700; }
+.share-en { color: #5a4a3b; }
+.share-brand { font-size: 0.75rem; color: #d9622b; font-weight: 700; text-align: right; }

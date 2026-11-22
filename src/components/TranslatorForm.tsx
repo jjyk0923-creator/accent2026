@@ -12,6 +12,7 @@ export function TranslatorForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<TranslationResult | null>(null);
+  const [submittedText, setSubmittedText] = useState('');
 
   async function submit(e?: React.FormEvent) {
     e?.preventDefault();
@@ -29,6 +30,7 @@ export function TranslatorForm() {
         setError(data?.error?.message ?? '번역에 실패했어요. 다시 시도해 주세요.');
       } else {
         setResult(data as TranslationResult);
+        setSubmittedText(text.trim());
       }
     } catch {
       setResult(null);
@@ -69,7 +71,7 @@ export function TranslatorForm() {
           <button type="button" onClick={() => submit()} disabled={loading}>다시 시도</button>
         </div>
       )}
-      {result && <ResultCard result={result} />}
+      {result && <ResultCard result={result} original={submittedText} />}
     </div>
   );
 }
