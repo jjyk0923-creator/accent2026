@@ -1,0 +1,60 @@
+[
+  {
+    "id": "gangwon-001",
+    "region": "gangwon",
+    "form": "옥시기",
+    "kind": "word",
+    "standard": "옥수수",
+    "en": "corn",
+    "nuance": "강원·경상·충청 북부 등에서 쓰는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gangwon-002",
+    "region": "gangwon",
+    "form": "감재",
+    "kind": "word",
+    "standard": "감자",
+    "en": "potato",
+    "nuance": "강원 특산 감자를 가리키는 지역 발음.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gangwon-003",
+    "region": "gangwon",
+    "form": "또랑",
+    "kind": "word",
+    "standard": "도랑",
+    "en": "ditch / small stream",
+    "nuance": "여러 지역에서 쓰이는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gangwon-004",
+    "region": "gangwon",
+    "form": "드래요",
+    "kind": "ending",
+    "standard": "~대요 (들은 말 전달)",
+    "en": "I heard that ~",
+    "nuance": "들은 이야기를 전하는 어미. 순박하고 담담한 느낌.",
+    "warmth": 3,
+    "formality": 2,
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  }
+]

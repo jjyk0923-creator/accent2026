@@ -1,0 +1,170 @@
+[
+  {
+    "id": "chungcheong-001",
+    "region": "chungcheong",
+    "form": "그랴유",
+    "kind": "word",
+    "standard": "그래요",
+    "en": "yes / that's right",
+    "nuance": "느긋하고 부드러운 맞장구.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-002",
+    "region": "chungcheong",
+    "form": "혀유",
+    "kind": "word",
+    "standard": "해요",
+    "en": "do (polite)",
+    "nuance": "\"해요\"의 충청 말투. 말이 느려서 여유로운 느낌.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-003",
+    "region": "chungcheong",
+    "form": "했슈",
+    "kind": "word",
+    "standard": "했어요",
+    "en": "did (polite)",
+    "nuance": "과거형 존댓말. 부드러운 어미 \"~슈\".",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-004",
+    "region": "chungcheong",
+    "form": "뭐여",
+    "kind": "word",
+    "standard": "뭐야",
+    "en": "what is it?",
+    "nuance": "가볍게 되묻는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-005",
+    "region": "chungcheong",
+    "form": "아녀",
+    "kind": "word",
+    "standard": "아니야",
+    "en": "no / it's not",
+    "nuance": "\"아니야\"의 충청 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-006",
+    "region": "chungcheong",
+    "form": "워뗘",
+    "kind": "word",
+    "standard": "어때",
+    "en": "how about it?",
+    "nuance": "상대 의견을 묻는 다정한 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-007",
+    "region": "chungcheong",
+    "form": "올매나",
+    "kind": "word",
+    "standard": "얼마나",
+    "en": "how much / how",
+    "nuance": "\"얼마나\"의 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-008",
+    "region": "chungcheong",
+    "form": "얼릉",
+    "kind": "word",
+    "standard": "얼른, 빨리",
+    "en": "quickly",
+    "nuance": "재촉하는 말이지만 말투가 느긋해서 보채는 느낌은 약해요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-009",
+    "region": "chungcheong",
+    "form": "지둘려",
+    "kind": "word",
+    "standard": "기다려",
+    "en": "wait",
+    "nuance": "\"기다려\"의 충청 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-010",
+    "region": "chungcheong",
+    "form": "워디",
+    "kind": "word",
+    "standard": "어디",
+    "en": "where",
+    "nuance": "\"어디\"의 충청 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-011",
+    "region": "chungcheong",
+    "form": "이짝",
+    "kind": "word",
+    "standard": "이쪽",
+    "en": "this way",
+    "nuance": "방향을 가리키는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "chungcheong-012",
+    "region": "chungcheong",
+    "form": "그런겨",
+    "kind": "word",
+    "standard": "그런 거야?",
+    "en": "is that so?",
+    "nuance": "되묻거나 확인하는 말. 느긋한 어조.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  }
+]

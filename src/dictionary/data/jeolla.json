@@ -1,0 +1,176 @@
+[
+  {
+    "id": "jeolla-001",
+    "region": "jeolla",
+    "form": "거시기",
+    "kind": "word",
+    "standard": "그것 / 그 무엇",
+    "en": "that thing / whatchamacallit",
+    "nuance": "이름이 생각 안 나거나 굳이 말하기 곤란한 대상을 가리키는 만능어. 맥락으로 알아듣는 말이에요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-002",
+    "region": "jeolla",
+    "form": "허니께",
+    "kind": "word",
+    "standard": "하니까",
+    "en": "because / so",
+    "nuance": "이유를 말할 때 쓰는 부드러운 연결 표현.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-003",
+    "region": "jeolla",
+    "form": "아따",
+    "kind": "word",
+    "standard": "아이고, 참",
+    "en": "oh my / gosh",
+    "nuance": "약간의 푸념이나 친근한 놀람을 담은 감탄사. 화난 게 아니에요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-004",
+    "region": "jeolla",
+    "form": "워매",
+    "kind": "word",
+    "standard": "어머나",
+    "en": "oh my",
+    "nuance": "놀라거나 감탄할 때 나오는 소리. 정겨운 느낌.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-005",
+    "region": "jeolla",
+    "form": "시방",
+    "kind": "word",
+    "standard": "지금",
+    "en": "right now",
+    "nuance": "\"지금\"의 전라·충청 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-006",
+    "region": "jeolla",
+    "form": "쪼까",
+    "kind": "word",
+    "standard": "조금",
+    "en": "a little",
+    "nuance": "양이 적음을 가볍게 말할 때.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-007",
+    "region": "jeolla",
+    "form": "징하게",
+    "kind": "word",
+    "standard": "지긋지긋하게 / 엄청나게",
+    "en": "terribly / like crazy",
+    "nuance": "좋은 뜻도 나쁜 뜻도 되는 강조어. 문맥으로 구분해요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-008",
+    "region": "jeolla",
+    "form": "허벌나게",
+    "kind": "word",
+    "standard": "엄청나게 많이",
+    "en": "a huge amount / insanely",
+    "nuance": "양이나 정도가 아주 큰 것을 강조해요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-009",
+    "region": "jeolla",
+    "form": "솔찬히",
+    "kind": "word",
+    "standard": "꽤, 제법",
+    "en": "quite / pretty",
+    "nuance": "생각보다 많거나 괜찮을 때 쓰는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-010",
+    "region": "jeolla",
+    "form": "쇼잉",
+    "kind": "ending",
+    "standard": "~하세요",
+    "en": "please (do ~)",
+    "nuance": "부드럽고 정겨운 부탁 어미. 명령이 아니라 권유에 가까워요.",
+    "warmth": 4,
+    "formality": 3,
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-011",
+    "region": "jeolla",
+    "form": "당께",
+    "kind": "ending",
+    "standard": "~다니까요",
+    "en": "I'm telling you",
+    "nuance": "상대가 못 믿을 때 힘주어 확인하는 어미. 다정하게 우기는 느낌.",
+    "warmth": 4,
+    "formality": 2,
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeolla-012",
+    "region": "jeolla",
+    "form": "잉",
+    "kind": "ending",
+    "standard": "~지요? / ~알겠죠?",
+    "en": "right? / okay?",
+    "nuance": "문장 끝에서 동의를 구하거나 다정하게 확인하는 말.",
+    "warmth": 5,
+    "formality": 1,
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  }
+]

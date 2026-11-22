@@ -1,0 +1,170 @@
+[
+  {
+    "id": "jeju-001",
+    "region": "jeju",
+    "form": "혼저",
+    "kind": "word",
+    "standard": "어서",
+    "en": "quickly / welcome",
+    "nuance": "\"혼저 옵서예\" = 어서 오세요. 환영하는 인사말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-002",
+    "region": "jeju",
+    "form": "옵서예",
+    "kind": "word",
+    "standard": "오세요",
+    "en": "please come",
+    "nuance": "정중하게 오라고 청하는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-003",
+    "region": "jeju",
+    "form": "삼춘",
+    "kind": "word",
+    "standard": "어르신 / 이웃 어른",
+    "en": "auntie / uncle (any elder)",
+    "nuance": "성별·혈연과 관계없이 이웃 어른을 친근하게 부르는 호칭.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-004",
+    "region": "jeju",
+    "form": "게메",
+    "kind": "word",
+    "standard": "글쎄 / 그러게",
+    "en": "well… / I know, right",
+    "nuance": "맞장구나 망설임을 나타내는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-005",
+    "region": "jeju",
+    "form": "괜당",
+    "kind": "word",
+    "standard": "괜히",
+    "en": "for no reason",
+    "nuance": "\"괜히\"의 제주 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-006",
+    "region": "jeju",
+    "form": "하영",
+    "kind": "word",
+    "standard": "많이",
+    "en": "a lot",
+    "nuance": "\"하영 먹읍서\" = 많이 드세요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-007",
+    "region": "jeju",
+    "form": "몬딱",
+    "kind": "word",
+    "standard": "모두, 전부",
+    "en": "all / everything",
+    "nuance": "\"몬딱 가져가라\" = 다 가져가라.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-008",
+    "region": "jeju",
+    "form": "속았수다",
+    "kind": "word",
+    "standard": "수고하셨습니다",
+    "en": "thank you for your hard work",
+    "nuance": "\"폭싹 속았수다\"는 정말 고생 많으셨다는 따뜻한 인사.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-009",
+    "region": "jeju",
+    "form": "놀멍",
+    "kind": "word",
+    "standard": "놀면서",
+    "en": "while playing",
+    "nuance": "\"놀멍 쉬멍\" = 놀면서 쉬면서. 여유로운 여행 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-010",
+    "region": "jeju",
+    "form": "쉬멍",
+    "kind": "word",
+    "standard": "쉬면서",
+    "en": "while resting",
+    "nuance": "\"~멍\"은 \"~하면서\".",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-011",
+    "region": "jeju",
+    "form": "어멍",
+    "kind": "word",
+    "standard": "어머니",
+    "en": "mom",
+    "nuance": "제주에서 어머니를 부르는 말.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "jeju-012",
+    "region": "jeju",
+    "form": "그러난",
+    "kind": "word",
+    "standard": "그러니까",
+    "en": "so / that's why",
+    "nuance": "\"그러니까\"의 제주 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  }
+]

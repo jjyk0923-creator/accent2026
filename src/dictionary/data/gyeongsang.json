@@ -1,0 +1,172 @@
+[
+  {
+    "id": "gyeongsang-001",
+    "region": "gyeongsang",
+    "form": "머하노",
+    "kind": "word",
+    "standard": "뭐 하니",
+    "en": "what are you doing?",
+    "nuance": "반말 의문문. 무뚝뚝하게 들려도 화난 게 아니라 보통 말투예요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-002",
+    "region": "gyeongsang",
+    "form": "와그라노",
+    "kind": "word",
+    "standard": "왜 그러니",
+    "en": "why are you like that?",
+    "nuance": "걱정이나 의아함을 담은 질문. 때로는 타박처럼 들리지만 관계가 가까울 때 써요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-003",
+    "region": "gyeongsang",
+    "form": "머라카노",
+    "kind": "word",
+    "standard": "뭐라고 하니",
+    "en": "what are you saying?",
+    "nuance": "못 알아들었거나 어이없을 때. 억양에 따라 놀람인지 짜증인지 갈려요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-004",
+    "region": "gyeongsang",
+    "form": "와이리",
+    "kind": "word",
+    "standard": "왜 이렇게",
+    "en": "why so / how come so",
+    "nuance": "\"와이리 늦노\" = 왜 이렇게 늦니.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-005",
+    "region": "gyeongsang",
+    "form": "무라",
+    "kind": "word",
+    "standard": "먹어라",
+    "en": "eat up",
+    "nuance": "권유형 명령. 챙겨 주는 마음이 담겨 있어요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-006",
+    "region": "gyeongsang",
+    "form": "억수로",
+    "kind": "word",
+    "standard": "아주, 매우",
+    "en": "very / extremely",
+    "nuance": "강조 부사. 긍정 부정 모두에 써요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-007",
+    "region": "gyeongsang",
+    "form": "단디",
+    "kind": "word",
+    "standard": "단단히, 제대로",
+    "en": "properly / carefully",
+    "nuance": "\"단디 해라\" = 제대로 해라. 걱정에서 나온 당부예요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-008",
+    "region": "gyeongsang",
+    "form": "어데",
+    "kind": "word",
+    "standard": "어디",
+    "en": "where",
+    "nuance": "\"어디\"의 경상 말투.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-009",
+    "region": "gyeongsang",
+    "form": "보소",
+    "kind": "word",
+    "standard": "보세요",
+    "en": "hey / look here",
+    "nuance": "상대를 부르는 말. 존댓말 계열이에요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-010",
+    "region": "gyeongsang",
+    "form": "퍼뜩",
+    "kind": "word",
+    "standard": "빨리",
+    "en": "quickly",
+    "nuance": "재촉하는 말이지만 거친 말은 아니에요.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-011",
+    "region": "gyeongsang",
+    "form": "아이다",
+    "kind": "word",
+    "standard": "아니다",
+    "en": "it's not / no",
+    "nuance": "\"그거 아이다\" = 그거 아니야.",
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  },
+  {
+    "id": "gyeongsang-012",
+    "region": "gyeongsang",
+    "form": "는교",
+    "kind": "ending",
+    "standard": "~나요?",
+    "en": "~?(polite question)",
+    "nuance": "존중하는 의문 어미. 어른께도 쓰는 부드러운 말.",
+    "warmth": 3,
+    "formality": 4,
+    "source": {
+      "name": "manual-draft",
+      "license": "project-owned"
+    },
+    "confidence": "medium"
+  }
+]
