@@ -19,6 +19,7 @@ export type TranslationResult = {
   words: WordNote[];
   nuance: { warmth: 1 | 2 | 3 | 4 | 5; formality: 1 | 2 | 3 | 4 | 5; summary: string };
   caution?: string;
+  sources?: Record<string, string>;
 };
 
 export class BadOutputError extends Error {

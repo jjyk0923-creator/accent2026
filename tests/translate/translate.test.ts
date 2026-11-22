@@ -58,6 +58,13 @@ describe('translate', () => {
     expect(result.words[0].estimated).toBe(false);
   });
 
+  it('adds a sources map from matched entry ids to source names', async () => {
+    const { llm } = fakeLlm(goodJson());
+    const result = await translate({ text: TEXT }, { llm });
+    const id = result.words[0].sourceEntryId!;
+    expect(result.sources?.[id]).toBe('manual-draft');
+  });
+
   it('lets an explicit region hint override detection', async () => {
     const { llm } = fakeLlm(goodJson());
     const result = await translate({ text: TEXT, regionHint: 'chungcheong' }, { llm });

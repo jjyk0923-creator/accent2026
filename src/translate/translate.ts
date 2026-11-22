@@ -55,7 +55,14 @@ export async function translate(
     }
     try {
       const result = normalizeResult(parseJson(reply), matches);
-      return { ...result, region: guess.region, regionConfidence: guess.confidence, candidates: guess.candidates };
+      const sources = Object.fromEntries(matches.map((m) => [m.entry.id, m.entry.source.name]));
+      return {
+        ...result,
+        region: guess.region,
+        regionConfidence: guess.confidence,
+        candidates: guess.candidates,
+        sources,
+      };
     } catch (e) {
       if (!(e instanceof BadOutputError)) throw e;
     }
