@@ -1,0 +1,24 @@
+:root { --fg: #1a1a1a; --bg: #fafaf7; --muted: #6b6b66; --line: #dcdcd4; --pass: #17663a; --pass-bg: #e4f4ea; --fail: #8a2b1f; --fail-bg: #f8e6e2; --warn-bg: #fff2c9; }
+@media (prefers-color-scheme: dark) { :root { --fg: #ececE6; --bg: #17171a; --muted: #a0a09a; --line: #34343a; --pass: #7fd6a2; --pass-bg: #163325; --fail: #f0a69c; --fail-bg: #3a1e1a; --warn-bg: #3b3210; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, 'Noto Sans KR', sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.4rem; margin: 0 0 4px; } h2 { font-size: 1.1rem; margin: 28px 0 8px; }
+a { color: inherit; }
+nav { display: flex; gap: 16px; margin-bottom: 16px; font-size: .95rem; }
+.muted { color: var(--muted); font-size: .9rem; }
+.disclaimer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 12px; color: var(--muted); font-size: .85rem; }
+.status-warn { background: var(--warn-bg); padding: 10px 14px; border-radius: 8px; margin: 12px 0; font-weight: 600; }
+.dates { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.dates a { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; text-decoration: none; font-size: .9rem; }
+.dates a[aria-current='true'] { background: var(--fg); color: var(--bg); }
+.card { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 8px 0; text-decoration: none; }
+.card strong { font-size: 1.05rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.badge { font-size: .8rem; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+.badge-pass { background: var(--pass-bg); color: var(--pass); } .badge-fail { background: var(--fail-bg); color: var(--fail); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; } th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+.gate { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+.gate p { margin: 4px 0; } dl { margin: 6px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: .9rem; } dt { color: var(--muted); }
+.scenario { background: var(--pass-bg); border-radius: 10px; padding: 12px 14px; }
+details summary { cursor: pointer; margin-top: 16px; }
