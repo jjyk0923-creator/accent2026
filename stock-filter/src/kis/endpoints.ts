@@ -1,6 +1,7 @@
 // KIS 엔드포인트별 경로/TR ID/필드명은 모두 이 파일에 모은다. 대부분 미검증이다 (docs/kis-api-notes.md).
 import type { KisClient } from './client';
 import type { Candle, FlowDay, NewsItem } from '../domain/types';
+import { daysBefore } from '../domain/dates';
 
 type Row = Record<string, string>;
 type ListResponse = { output?: Row[]; output2?: Row[] };
@@ -22,12 +23,6 @@ const num = (s: string | undefined): number => {
 function kstToday(): string {
   const kst = new Date(Date.now() + 9 * 3600 * 1000);
   return kst.toISOString().slice(0, 10).replace(/-/g, '');
-}
-
-function daysBefore(yyyymmdd: string, days: number): string {
-  const d = new Date(Date.UTC(+yyyymmdd.slice(0, 4), +yyyymmdd.slice(4, 6) - 1, +yyyymmdd.slice(6, 8)));
-  d.setUTCDate(d.getUTCDate() - days);
-  return d.toISOString().slice(0, 10).replace(/-/g, '');
 }
 
 export async function fetchPoolCandidates(
