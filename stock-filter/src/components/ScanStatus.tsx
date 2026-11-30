@@ -1,4 +1,4 @@
-export function ScanStatus({ status, errorCount }: { status: string; errorCount: number }) {
+export function ScanStatus({ status, errorCount, note }: { status: string; errorCount: number; note?: string }) {
   if (status === 'ok') return null;
   const text =
     status === 'failed'
@@ -7,6 +7,7 @@ export function ScanStatus({ status, errorCount }: { status: string; errorCount:
   return (
     <div className="status-warn" role="alert">
       {text}
+      {note && <div className="muted">{note}</div>}
     </div>
   );
 }

@@ -40,25 +40,41 @@ async function evaluate(deps: ScanDeps, code: string, name: string): Promise<Sto
 export async function runScan(deps: ScanDeps): Promise<ScanSummary> {
   const { client, db, criteria, today, log } = deps;
   let pool: { code: string; name: string }[];
+
+  /** 실패 기록 저장. 같은 날 정상 스캔이 이미 있으면 그것을 지우지 않는다. */
+  function saveFailed(note: string, errorCount: number, results: StockResult[] = []): ScanSummary {
+    log(note);
+    const prev = db.listDates().find((d) => d.date === today);
+    if (prev && prev.status !== 'failed') {
+      log(`같은 날(${today})의 기존 ${prev.status} 스캔 결과를 유지합니다.`);
+    } else {
+      db.saveScan(today, { status: 'failed', errorCount, note }, results);
+    }
+    return { status: 'failed', errorCount, passed: 0 };
+  }
+
   try {
     pool = await fetchPoolCandidates(client, {
       volume: criteria.pool.volumeRankTop, fluctuation: criteria.pool.fluctuationRankTop,
     });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
-    log(`후보 풀 조회 실패: ${msg}`);
-    db.saveScan(today, { status: 'failed', errorCount: 1, note: `후보 풀 조회 실패: ${msg}` }, []);
-    return { status: 'failed', errorCount: 1, passed: 0 };
+    return saveFailed(`후보 풀 조회 실패: ${msg}`, 1);
+  }
+  if (pool.length === 0) {
+    return saveFailed('후보 풀이 비어 있음 (순위 API 응답 확인 필요: docs/kis-api-notes.md)', 1);
   }
 
   const results: StockResult[] = [];
   let errorCount = 0;
+  let firstError = '';
   for (const { code, name } of pool) {
     try {
       results.push(await evaluate(deps, code, name));
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       errorCount++;
+      firstError ||= msg;
       log(`${code} ${name} 실패: ${msg}`);
       results.push({
         code, name, passNews: false, passChart: false, passFlow: false, passed: false,
@@ -67,8 +83,12 @@ export async function runScan(deps: ScanDeps): Promise<ScanSummary> {
     }
   }
 
-  const status = errorCount === 0 ? 'ok' : errorCount === results.length ? 'failed' : 'partial';
+  if (errorCount === results.length) {
+    return saveFailed(`모든 종목 조회 실패 (예: ${firstError})`, errorCount, results);
+  }
+  const status = errorCount === 0 ? 'ok' : 'partial';
   const passed = results.filter((r) => r.passed).length;
-  db.saveScan(today, { status, errorCount, note: `후보 ${results.length}개, 통과 ${passed}개` }, results);
+  const note = `후보 ${results.length}개, 통과 ${passed}개` + (errorCount ? ` / ${errorCount}건 조회 실패 (예: ${firstError})` : '');
+  db.saveScan(today, { status, errorCount, note }, results);
   return { status, errorCount, passed };
 }

@@ -21,7 +21,7 @@ export type RunInfo = { status: 'ok' | 'partial' | 'failed'; errorCount: number;
 
 export type Db = {
   saveScan(date: string, run: RunInfo, results: StockResult[]): void;
-  listDates(): { date: string; status: string; errorCount: number; passedCount: number }[];
+  listDates(): { date: string; status: string; errorCount: number; passedCount: number; note: string }[];
   listResults(date: string): StockResult[];
   getResult(date: string, code: string): StockResult | undefined;
   saveReturn(date: string, code: string, horizonDays: number, close: number, returnPct: number): void;
@@ -81,7 +81,7 @@ export function openDb(path: string): Db {
     saveScan: (date, run, results) => saveScan(date, run, results),
     listDates: () =>
       db.prepare(`
-        SELECT s.date AS date, s.status AS status, s.error_count AS errorCount,
+        SELECT s.date AS date, s.status AS status, s.error_count AS errorCount, s.note AS note,
           (SELECT COUNT(*) FROM results r WHERE r.date = s.date AND r.passed = 1) AS passedCount
         FROM scan_runs s ORDER BY s.date DESC`).all() as ReturnType<Db['listDates']>,
     listResults: (date) =>

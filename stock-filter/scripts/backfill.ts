@@ -27,4 +27,5 @@ const client = createKisClient({
 });
 const db = openDb(resolve(process.cwd(), 'data/stock-filter.db'));
 const r = await runBackfill({ client, db, criteria: loadCriteria(), today });
-console.log(`수익률 채우기: 저장 ${r.saved}건, 건너뜀 ${r.skipped}건`);
+console.log(`수익률 채우기: 저장 ${r.saved}건, 아직 기간 미도래/데이터 없음 ${r.skipped}건, 조회 실패 ${r.failed}건`);
+if (r.failed > 0 && r.saved + r.skipped === 0) process.exit(1);

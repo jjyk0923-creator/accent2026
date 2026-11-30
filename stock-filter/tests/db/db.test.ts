@@ -33,8 +33,8 @@ describe('Db', () => {
     db.saveScan('20261127', { status: 'ok', errorCount: 0, note: '' }, [result('000001', true)]);
     db.saveScan('20261130', { status: 'partial', errorCount: 2, note: 'x' }, [result('000001', true), result('000002', false, '조회 실패')]);
     expect(db.listDates()).toEqual([
-      { date: '20261130', status: 'partial', errorCount: 2, passedCount: 1 },
-      { date: '20261127', status: 'ok', errorCount: 0, passedCount: 1 },
+      { date: '20261130', status: 'partial', errorCount: 2, passedCount: 1, note: 'x' },
+      { date: '20261127', status: 'ok', errorCount: 0, passedCount: 1, note: '' },
     ]);
   });
 

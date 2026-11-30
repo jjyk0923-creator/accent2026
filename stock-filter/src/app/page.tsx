@@ -35,7 +35,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
           </Link>
         ))}
       </div>
-      <ScanStatus status={current.status} errorCount={current.errorCount} />
+      <ScanStatus status={current.status} errorCount={current.errorCount} note={current.note} />
       <h2>세 관문 통과</h2>
       {passed.length === 0 && <p className="muted">통과한 종목이 없습니다.</p>}
       {passed.map((r) => (

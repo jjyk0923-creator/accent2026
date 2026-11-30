@@ -36,6 +36,11 @@ describe('ScanStatus', () => {
     expect(container.textContent).toContain('스캔 실패');
   });
 
+  it('shows the stored failure reason', () => {
+    const { container } = render(<ScanStatus status="failed" errorCount={1} note="후보 풀 조회 실패: KIS 토큰 발급 실패 (HTTP 403)" />);
+    expect(container.textContent).toContain('HTTP 403');
+  });
+
   it('shows no warning for an ok run', () => {
     const { container } = render(<ScanStatus status="ok" errorCount={0} />);
     expect(container.textContent).toBe('');

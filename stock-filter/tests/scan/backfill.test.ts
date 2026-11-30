@@ -36,7 +36,7 @@ describe('runBackfill', () => {
       ['20261120', 100], ['20261123', 101], ['20261124', 102], ['20261125', 103], ['20261126', 104], ['20261127', 110],
     ]);
     const r = await runBackfill({ client, db, criteria, today: '20261130' });
-    expect(r).toEqual({ saved: 1, skipped: 0 });
+    expect(r).toEqual({ saved: 1, skipped: 0, failed: 0 });
     expect(db.listReturns()).toEqual([{ date: '20261120', code: '000001', name: '가', horizonDays: 5, returnPct: 10 }]);
   });
 
@@ -44,13 +44,13 @@ describe('runBackfill', () => {
     const db = seed();
     const client = clientWith([['20261120', 100], ['20261123', 101], ['20261124', 102]]);
     const r = await runBackfill({ client, db, criteria, today: '20261125' });
-    expect(r).toEqual({ saved: 0, skipped: 1 });
+    expect(r).toEqual({ saved: 0, skipped: 1, failed: 0 });
     expect(db.listReturns()).toEqual([]);
   });
 
-  it('counts a failed candle fetch as skipped instead of throwing', async () => {
+  it('reports a failed candle fetch as failed, not as not-yet-due', async () => {
     const db = seed();
     const r = await runBackfill({ client: clientWith([], true), db, criteria, today: '20261130' });
-    expect(r).toEqual({ saved: 0, skipped: 1 });
+    expect(r).toEqual({ saved: 0, skipped: 0, failed: 1 });
   });
 });

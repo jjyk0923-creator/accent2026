@@ -14,7 +14,7 @@ describe('getAccessToken', () => {
   it('reuses a cached token that is still valid', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'tok-'));
     const cachePath = join(dir, 'token.json');
-    writeFileSync(cachePath, JSON.stringify({ token: 'cached', expiresAt: 10_000_000 }));
+    writeFileSync(cachePath, JSON.stringify({ token: 'cached', expiresAt: 10_000_000, key: 'https://x|k' }));
     let calls = 0;
     const token = await getAccessToken({
       ...base, cachePath, now: () => 1_000_000,
@@ -27,7 +27,7 @@ describe('getAccessToken', () => {
   it('issues a new token when the cache is expired and stores it', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'tok-'));
     const cachePath = join(dir, 'token.json');
-    writeFileSync(cachePath, JSON.stringify({ token: 'old', expiresAt: 500 }));
+    writeFileSync(cachePath, JSON.stringify({ token: 'old', expiresAt: 500, key: 'https://x|k' }));
     const fetchFn = (async () => json({ access_token: 'fresh', expires_in: 86400 })) as typeof fetch;
     const t1 = await getAccessToken({ ...base, cachePath, now: () => 1_000_000, fetch: fetchFn });
     expect(t1).toBe('fresh');
@@ -38,6 +38,27 @@ describe('getAccessToken', () => {
     });
     expect(t2).toBe('fresh');
     expect(calls).toBe(0);
+  });
+});
+
+describe('getAccessToken cache scope', () => {
+  it('ignores a cached token issued for another server or app key', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'tok-'));
+    const cachePath = join(dir, 'token.json');
+    writeFileSync(cachePath, JSON.stringify({ token: 'mock-token', expiresAt: 10_000_000, key: 'https://mock|k' }));
+    const token = await getAccessToken({
+      baseUrl: 'https://live', appKey: 'k', appSecret: 's', cachePath, now: () => 1_000_000,
+      fetch: (async () => json({ access_token: 'live-token', expires_in: 86400 })) as typeof fetch,
+    });
+    expect(token).toBe('live-token');
+  });
+
+  it('gives a readable error when the token endpoint returns non-JSON', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'tok-'));
+    await expect(getAccessToken({
+      baseUrl: 'https://x', appKey: 'k', appSecret: 's', cachePath: join(dir, 't.json'), now: () => 1,
+      fetch: (async () => new Response('<html>Forbidden</html>', { status: 403 })) as typeof fetch,
+    })).rejects.toThrow(/HTTP 403/);
   });
 });
 

@@ -23,10 +23,10 @@ const goodFlow = () =>
     stck_bsop_date: d, prsn_ntby_qty: '-10', frgn_ntby_qty: '5', orgn_ntby_qty: '5',
   }));
 
-type Opts = { pool?: { code: string; name: string }[]; noNews?: string[]; throwCandles?: string[]; poolThrows?: boolean; allThrow?: boolean };
+type Opts = { emptyPool?: boolean; pool?: { code: string; name: string }[]; noNews?: string[]; throwCandles?: string[]; poolThrows?: boolean; allThrow?: boolean };
 
 function fakeClient(o: Opts = {}): KisClient {
-  const pool = o.pool ?? [{ code: '000001', name: '가' }, { code: '000002', name: '나' }];
+  const pool = o.emptyPool ? [] : o.pool ?? [{ code: '000001', name: '가' }, { code: '000002', name: '나' }];
   return {
     async get<T>(path: string, _tr: string, params: Record<string, string>) {
       const code = params.FID_INPUT_ISCD;
@@ -93,5 +93,35 @@ describe('runScan', () => {
     await run({}, db);
     expect(db.listResults(TODAY)).toHaveLength(2);
     expect(db.listDates()).toHaveLength(1);
+  });
+});
+
+describe('runScan failure visibility', () => {
+  it('treats an empty candidate pool as a failed run, not "no candidates"', async () => {
+    const { r, db } = await run({ emptyPool: true });
+    expect(r.status).toBe('failed');
+    expect(db.listDates()[0].status).toBe('failed');
+  });
+
+  it('keeps the failure reason on the run so the UI can show it', async () => {
+    const { db } = await run({ poolThrows: true });
+    expect(db.listDates()[0].note).toContain('토큰 발급 실패');
+  });
+
+  it('does not overwrite a good scan of the same day with a failed re-run', async () => {
+    const db = openDb(':memory:');
+    await run({}, db);
+    const { r } = await run({ poolThrows: true }, db);
+    expect(r.status).toBe('failed');
+    expect(db.listResults(TODAY)).toHaveLength(2);
+    expect(db.listDates()[0].status).toBe('ok');
+  });
+
+  it('also keeps the good scan when a re-run fails on every stock', async () => {
+    const db = openDb(':memory:');
+    await run({}, db);
+    const { r } = await run({ allThrow: true }, db);
+    expect(r.status).toBe('failed');
+    expect(db.listResults(TODAY).filter((x) => x.passed)).toHaveLength(2);
   });
 });

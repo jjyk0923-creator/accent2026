@@ -77,3 +77,22 @@ describe('fetchFlow', () => {
     await expect(fetchFlow(client, '005930', 5)).rejects.toBeInstanceOf(KisError);
   });
 });
+
+describe('schema mismatch detection', () => {
+  const inline = (body: object): KisClient => ({ async get<T>() { return { rt_cd: '0', ...body } as T; } });
+
+  it('throws when the response has no list key at all', async () => {
+    await expect(fetchNews(inline({}), '005930')).rejects.toMatchObject({ code: 'SCHEMA' });
+    await expect(fetchCandles(inline({ output: [] }), '005930', 25)).rejects.toMatchObject({ code: 'SCHEMA' });
+  });
+
+  it('throws when rows exist but none have the expected fields', async () => {
+    await expect(fetchFlow(inline({ output: [{ foo: '1' }] }), '005930', 5)).rejects.toMatchObject({ code: 'SCHEMA' });
+    await expect(fetchNews(inline({ output: [{ foo: '1' }] }), '005930')).rejects.toMatchObject({ code: 'SCHEMA' });
+    await expect(fetchPoolCandidates(inline({ output: [{ foo: '1' }] }), { volume: 5, fluctuation: 5 })).rejects.toMatchObject({ code: 'SCHEMA' });
+  });
+
+  it('accepts a legitimately empty list', async () => {
+    await expect(fetchNews(inline({ output: [] }), '005930')).resolves.toEqual([]);
+  });
+});
