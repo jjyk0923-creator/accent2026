@@ -1,0 +1,6 @@
+{ "rt_cd": "0", "msg_cd": "MCA00000", "msg1": "정상처리",
+  "output2": [
+    { "stck_bsop_date": "20261130", "stck_oprc": "71,000", "stck_hgpr": "73,000", "stck_lwpr": "70,500", "stck_clpr": "72,500", "acml_vol": "15,000,000" },
+    { "stck_bsop_date": "20261127", "stck_oprc": "70,000", "stck_hgpr": "71,200", "stck_lwpr": "69,800", "stck_clpr": "70,800", "acml_vol": "9,000,000" },
+    { "stck_bsop_date": "20261126", "stck_oprc": "", "stck_hgpr": "", "stck_lwpr": "", "stck_clpr": "", "acml_vol": "" }
+  ] }

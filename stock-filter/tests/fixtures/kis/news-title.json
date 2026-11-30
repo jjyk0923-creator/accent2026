@@ -1,0 +1,5 @@
+{ "rt_cd": "0", "msg_cd": "MCA00000", "msg1": "정상처리",
+  "output": [
+    { "data_dt": "20261130", "data_tm": "083000", "hts_pbnt_titl_cntt": "삼성전자, 대형 공급 계약 체결" },
+    { "data_dt": "20261127", "data_tm": "151000", "hts_pbnt_titl_cntt": "삼성전자 3분기 실적 발표" }
+  ] }

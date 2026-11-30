@@ -1,0 +1,5 @@
+{ "rt_cd": "0", "msg_cd": "MCA00000", "msg1": "정상처리",
+  "output": [
+    { "stck_shrn_iscd": "000660", "hts_kor_isnm": "SK하이닉스", "prdy_ctrt": "4.20" },
+    { "stck_shrn_iscd": "035720", "hts_kor_isnm": "카카오", "prdy_ctrt": "3.10" }
+  ] }

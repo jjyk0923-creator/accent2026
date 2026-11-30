@@ -1,0 +1,5 @@
+{ "rt_cd": "0", "msg_cd": "MCA00000", "msg1": "정상처리",
+  "output": [
+    { "stck_bsop_date": "20261130", "prsn_ntby_qty": "-120,000", "frgn_ntby_qty": "80,000", "orgn_ntby_qty": "60,000" },
+    { "stck_bsop_date": "20261127", "prsn_ntby_qty": "30,000", "frgn_ntby_qty": "-10,000", "orgn_ntby_qty": "-5,000" }
+  ] }
