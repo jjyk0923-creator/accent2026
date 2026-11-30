@@ -1,0 +1,11 @@
+{
+  "news": {
+    "lookbackDays": 3,
+    "goodKeywords": ["수주", "계약", "흑자", "승인", "허가", "공급", "투자 유치", "특허"],
+    "badKeywords": ["해지", "적자", "취소", "횡령", "소송", "유상증자", "거래정지"]
+  },
+  "chart": { "volumeAvgDays": 20, "volumeRatioMin": 1.5, "closeTolerancePct": 0 },
+  "flow": { "days": 5 },
+  "pool": { "volumeRankTop": 30, "fluctuationRankTop": 30 },
+  "backfill": { "horizonsDays": [1, 5, 10] }
+}
