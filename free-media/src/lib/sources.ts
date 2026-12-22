@@ -1,4 +1,5 @@
 import { isAllowed } from './license';
+import { openverseToken, resetOpenverseToken } from './openverseAuth';
 
 export type Kind = 'image' | 'video';
 export type Source = 'openverse' | 'commons' | 'pexels';
@@ -19,6 +20,8 @@ export interface Item {
 export interface Deps {
   fetch: typeof fetch;
   pexelsKey?: string;
+  openverseId?: string;
+  openverseSecret?: string;
 }
 
 export const USER_AGENT = 'free-media/0.1';
@@ -31,6 +34,23 @@ async function getJson(url: string, deps: Deps, headers: Record<string, string> 
   if (res.status === 429) throw new Error('요청 한도 초과(429). 잠시 후 다시 시도하세요.');
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
+}
+
+// 키가 없으면 익명으로 요청한다.
+async function openverse(path: string, deps: Deps): Promise<any> {
+  const { openverseId: id, openverseSecret: secret } = deps;
+  const url = `https://api.openverse.org${path}`;
+  if (!id && !secret) return getJson(url, deps);
+  if (!id || !secret) throw new Error('OPENVERSE_CLIENT_ID와 OPENVERSE_CLIENT_SECRET을 둘 다 넣어야 합니다.');
+  const request = async () =>
+    getJson(url, deps, { Authorization: `Bearer ${await openverseToken(deps.fetch, id, secret, USER_AGENT)}` });
+  try {
+    return await request();
+  } catch (e) {
+    if (!(e instanceof Error) || e.message !== 'HTTP 401') throw e;
+    resetOpenverseToken();
+    return request();
+  }
 }
 
 function plain(html: string): string {
@@ -129,7 +149,7 @@ export async function search(q: string, kind: Kind, deps: Deps) {
   if (kind === 'image') {
     jobs.unshift(['openverse', async () => {
       const qs = new URLSearchParams({ q, license: 'cc0,pdm,by', page_size: '20' });
-      return (await getJson(`https://api.openverse.org/v1/images/?${qs}`, deps)).results.map(openverseItem);
+      return (await openverse(`/v1/images/?${qs}`, deps)).results.map(openverseItem);
     }]);
   }
 
@@ -147,7 +167,7 @@ export async function lookup(source: Source, id: string, kind: Kind, deps: Deps)
   if (!/^[A-Za-z0-9-]+$/.test(id)) return null;
   let item: Item | null = null;
   if (source === 'openverse') {
-    item = openverseItem(await getJson(`https://api.openverse.org/v1/images/${id}/`, deps));
+    item = openverseItem(await openverse(`/v1/images/${id}/`, deps));
   } else if (source === 'commons') {
     item = (await commons({ pageids: id }, kind, deps))[0] ?? null;
   } else if (source === 'pexels') {
