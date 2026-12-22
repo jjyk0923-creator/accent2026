@@ -34,5 +34,5 @@ curl -X POST https://api.openverse.org/v1/auth_tokens/register/ \
 
 - `npm run build && npm start`와 배포 환경에서는 `APP_PASSWORD`(12자 이상)가 없으면 모든 접속을 막습니다. `npm run dev`에서는 없어도 됩니다.
 - 접속하면 브라우저가 로그인 창을 띄웁니다. 사용자 이름은 아무거나, 비밀번호는 `APP_PASSWORD`를 넣습니다.
-- Netlify에서는 18MB가 넘는(또는 크기를 알 수 없는) 파일은 원본 주소로 이동합니다. 열린 화면에서 길게 눌러 저장하세요.
+- Netlify에서는 18MB가 넘는 파일은 원본 주소로 이동합니다. 열린 화면에서 길게 눌러 저장하세요.
 - 로그인 시도 횟수 제한은 없으니 길고 추측하기 어려운 비밀번호를 쓰세요.

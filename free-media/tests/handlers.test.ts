@@ -54,13 +54,19 @@ describe('handleDownload', () => {
 
 describe('large files on a size-limited host', () => {
   const big = (headers: Record<string, string>) => () => new Response('bytes', { headers: { 'content-type': 'image/jpeg', ...headers } });
-  it.each([['over the limit', { 'content-length': '200' }], ['of unknown size', {}]] as [string, Record<string, string>][])(
+  it.each([['with a declared size over the limit', { 'content-length': '200' }], ['of unknown size that turns out too big', {}]] as [string, Record<string, string>][])(
     'redirects a file %s to the source', async (_, headers) => {
       const { f } = fake('https://img.example/c.jpg', big(headers));
-      const res = await handleDownload(at(dl), { fetch: f, maxBytes: 100 });
+      const res = await handleDownload(at(dl), { fetch: f, maxBytes: 4 });
       expect(res.status).toBe(302);
       expect(res.headers.get('location')).toBe('https://img.example/c.jpg');
     });
+  it('saves a small file of unknown size', async () => {
+    const { f } = fake('https://img.example/c.jpg', big({}));
+    const res = await handleDownload(at(dl), { fetch: f, maxBytes: 100 });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe('bytes');
+  });
   it('streams a file under the limit', async () => {
     const { f } = fake('https://img.example/c.jpg', big({ 'content-length': '5' }));
     expect((await handleDownload(at(dl), { fetch: f, maxBytes: 100 })).status).toBe(200);

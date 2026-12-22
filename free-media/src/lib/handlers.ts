@@ -41,6 +41,27 @@ async function fetchFile(start: string, deps: Deps): Promise<{ res: Response; fi
   throw new Error('리다이렉트가 너무 많음');
 }
 
+// 크기를 알리지 않는 서버도 있어 직접 읽어 본다. 한도를 넘으면 null.
+async function readUpTo(res: Response, maxBytes: number): Promise<Blob | null> {
+  if (Number(res.headers.get('content-length') ?? 0) > maxBytes || !res.body) {
+    await res.body?.cancel();
+    return null;
+  }
+  const reader = res.body.getReader();
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return new Blob(chunks);
+    size += value.byteLength;
+    if (size > maxBytes) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(new Uint8Array(value));
+  }
+}
+
 const EXT: Record<string, string> = {
   'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/svg+xml': 'svg',
   'image/tiff': 'tif', 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/ogg': 'ogv', 'application/ogg': 'ogv',
@@ -59,12 +80,10 @@ export async function handleDownload(url: URL, deps: Deps): Promise<Response> {
     const type = (res.headers.get('content-type') ?? '').split(';')[0].trim();
     const ext = EXT[type];
     if (!ext) throw new Error('이미지·영상 파일이 아님');
+    let body: BodyInit | null = res.body;
     if (deps.maxBytes) {
-      const size = Number(res.headers.get('content-length') || NaN);
-      if (!(size <= deps.maxBytes)) {
-        await res.body?.cancel();
-        return new Response(null, { status: 302, headers: { Location: finalUrl } });
-      }
+      body = await readUpTo(res, deps.maxBytes);
+      if (!body) return new Response(null, { status: 302, headers: { Location: finalUrl } });
     }
     const stem = item.title.replace(/\.[A-Za-z0-9]{2,4}$/, '').replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').slice(0, 80);
     const headers = new Headers({
@@ -72,7 +91,7 @@ export async function handleDownload(url: URL, deps: Deps): Promise<Response> {
       'Content-Disposition': `attachment; filename="${source}-${id}.${ext}"; filename*=UTF-8''${encodeURIComponent(`${stem.toWellFormed()}.${ext}`)}`,
       'X-Content-Type-Options': 'nosniff',
     });
-    return new Response(res.body, { headers });
+    return new Response(body, { headers });
   } catch (e) {
     return fail(502, `다운로드 실패: ${e instanceof Error ? e.message : e}`);
   }
