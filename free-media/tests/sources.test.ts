@@ -72,3 +72,11 @@ describe('lookup', () => {
     expect(calls).toEqual([]);
   });
 });
+
+describe('rate limit', () => {
+  it('explains a 429 in plain Korean', async () => {
+    const { f } = fake({ 'api.openverse.org': () => json({}, 429) });
+    const r = await search('cat', 'image', { fetch: f, pexelsKey: 'k' });
+    expect(r.errors).toEqual([{ source: 'openverse', message: '요청 한도 초과(429). 잠시 후 다시 시도하세요.' }]);
+  });
+});

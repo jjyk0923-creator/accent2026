@@ -28,6 +28,7 @@ async function getJson(url: string, deps: Deps, headers: Record<string, string> 
     headers: { 'User-Agent': USER_AGENT, ...headers },
     signal: AbortSignal.timeout(15_000),
   });
+  if (res.status === 429) throw new Error('요청 한도 초과(429). 잠시 후 다시 시도하세요.');
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
