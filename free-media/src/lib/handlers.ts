@@ -29,13 +29,13 @@ export function isPublicHttps(value: string): boolean {
   );
 }
 
-async function fetchFile(start: string, deps: Deps): Promise<Response> {
+async function fetchFile(start: string, deps: Deps): Promise<{ res: Response; finalUrl: string }> {
   let next = start;
   for (let hop = 0; hop < 4; hop++) {
     if (!isPublicHttps(next)) throw new Error('허용되지 않는 파일 주소');
-    const res = await deps.fetch(next, { redirect: 'manual', headers: { 'User-Agent': USER_AGENT } });
+    const res = await deps.fetch(next, { redirect: 'manual', headers: { 'User-Agent': USER_AGENT, 'Accept-Encoding': 'identity' } });
     const location = res.headers.get('location');
-    if (res.status < 300 || res.status >= 400 || !location) return res;
+    if (res.status < 300 || res.status >= 400 || !location) return { res, finalUrl: next };
     next = new URL(location, next).href;
   }
   throw new Error('리다이렉트가 너무 많음');
@@ -54,11 +54,18 @@ export async function handleDownload(url: URL, deps: Deps): Promise<Response> {
   try {
     const item = await lookup(source, id, kind, deps);
     if (!item) return fail(404, '파일을 찾을 수 없거나 허용되지 않는 라이선스입니다.');
-    const res = await fetchFile(item.fileUrl, deps);
+    const { res, finalUrl } = await fetchFile(item.fileUrl, deps);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const type = (res.headers.get('content-type') ?? '').split(';')[0].trim();
     const ext = EXT[type];
     if (!ext) throw new Error('이미지·영상 파일이 아님');
+    if (deps.maxBytes) {
+      const size = Number(res.headers.get('content-length') || NaN);
+      if (!(size <= deps.maxBytes)) {
+        await res.body?.cancel();
+        return new Response(null, { status: 302, headers: { Location: finalUrl } });
+      }
+    }
     const stem = item.title.replace(/\.[A-Za-z0-9]{2,4}$/, '').replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').slice(0, 80);
     const headers = new Headers({
       'Content-Type': type,

@@ -22,6 +22,8 @@ export interface Deps {
   pexelsKey?: string;
   openverseId?: string;
   openverseSecret?: string;
+  // 서버가 중계할 수 있는 최대 파일 크기. 없으면 제한 없음.
+  maxBytes?: number;
 }
 
 export const USER_AGENT = 'free-media/0.1';

@@ -51,3 +51,18 @@ describe('handleDownload', () => {
     expect((await handleDownload(at('/api/download?url=https://x.com/a'), { fetch })).status).toBe(400);
   });
 });
+
+describe('large files on a size-limited host', () => {
+  const big = (headers: Record<string, string>) => () => new Response('bytes', { headers: { 'content-type': 'image/jpeg', ...headers } });
+  it.each([['over the limit', { 'content-length': '200' }], ['of unknown size', {}]] as [string, Record<string, string>][])(
+    'redirects a file %s to the source', async (_, headers) => {
+      const { f } = fake('https://img.example/c.jpg', big(headers));
+      const res = await handleDownload(at(dl), { fetch: f, maxBytes: 100 });
+      expect(res.status).toBe(302);
+      expect(res.headers.get('location')).toBe('https://img.example/c.jpg');
+    });
+  it('streams a file under the limit', async () => {
+    const { f } = fake('https://img.example/c.jpg', big({ 'content-length': '5' }));
+    expect((await handleDownload(at(dl), { fetch: f, maxBytes: 100 })).status).toBe(200);
+  });
+});
