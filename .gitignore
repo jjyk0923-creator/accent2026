@@ -5,3 +5,4 @@ node_modules/
 eval-report.json
 *.tsbuildinfo
 next-env.d.ts
+out/
