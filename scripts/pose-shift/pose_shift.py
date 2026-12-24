@@ -63,6 +63,67 @@ def shot_style(i):
     return ("full", "full", "close", "full", "tilt", "full", "close", "tilt")[i % 8]
 
 
+def center_y(height, cy, bleed):
+    """사진에서 잘린 몸은 화면 아래 끝에 붙여 평평한 단면을 감춘다."""
+    return HEIGHT + 40 - height / 2 if bleed else cy
+
+
+def heart(d, x, y, r, fill, outline=None):
+    pts = []
+    for k in range(40):
+        t = k / 40 * math.tau
+        pts.append((x + r / 16 * 16 * math.sin(t) ** 3,
+                    y - r / 16 * (13 * math.cos(t) - 5 * math.cos(2 * t)
+                                  - 2 * math.cos(3 * t) - math.cos(4 * t))))
+    d.polygon(pts, fill=fill, outline=outline, width=5)
+
+
+def twinkle(d, x, y, r, fill, outline=None):
+    k = r * .22
+    d.polygon([(x, y - r), (x + k, y - k), (x + r, y), (x + k, y + k),
+               (x, y + r), (x - k, y + k), (x - r, y), (x - k, y - k)],
+              fill=fill, outline=outline, width=4)
+
+
+def cute_background(seed, color):
+    """파스텔 방사선, 물방울, 하트, 반짝이."""
+    rng = random.Random(seed)
+    tints = [tuple((c * w + 255 * (10 - w)) // 10 for c in color) for w in (1, 3, 5)]
+    base = (tints[0], (255, 250, 240), (232, 244, 255))[seed % 3]
+    img = Image.new("RGB", (WIDTH, HEIGHT), base)
+    d = ImageDraw.Draw(img)
+    cx, cy = WIDTH / 2, HEIGHT * .45
+    if seed % 2 == 0:  # 햇살
+        for k in range(0, 24, 2):
+            a, b = k / 24 * math.tau, (k + 1) / 24 * math.tau
+            d.polygon([(cx, cy), (cx + 2000 * math.cos(a), cy + 2000 * math.sin(a)),
+                       (cx + 2000 * math.cos(b), cy + 2000 * math.sin(b))], fill=tints[1])
+    else:  # 물방울 무늬
+        for y in range(0, HEIGHT, 110):
+            for x in range((y // 110 % 2) * 55, WIDTH + 55, 110):
+                d.ellipse((x - 17, y - 17, x + 17, y + 17), fill=tints[1])
+    d.ellipse((cx - 470, cy - 470, cx + 470, cy + 470), fill=(255, 255, 255))
+    for _ in range(26):
+        x, y, r = rng.randint(30, WIDTH - 30), rng.randint(30, HEIGHT - 30), rng.randint(20, 56)
+        fill = rng.choice([tints[2], color, (255, 214, 92), (255, 255, 255)])
+        rng.choice([heart, twinkle])(d, x, y, r, fill, (255, 255, 255))
+    return img
+
+
+def sprinkle(canvas, seed, f, color):
+    """인물 주변에서 톡톡 튀는 하트와 반짝이."""
+    rng = random.Random(seed)
+    d = ImageDraw.Draw(canvas)
+    for k in range(7):
+        x = rng.choice([rng.randint(50, 200), rng.randint(880, 1030)])
+        y = rng.randint(120, 1500) - f * 3
+        r = rng.randint(28, 58) * min(1, max(0, f - k) / 3)
+        if r > 4:
+            shape = heart if k % 2 else twinkle
+            shape(d, x, y, r * (1 + .15 * math.sin(f / 2 + k)),
+                  color if k % 2 else (255, 214, 92), (255, 255, 255))
+
+
 def background(seed, color):
     """집중선, 망점, 원, 별로 된 만화 배경."""
     rng = random.Random(seed)
@@ -117,6 +178,7 @@ def paste_center(canvas, img, x, y, scale=1.0):
 
 def pose_layer(cut, style):
     """구도에 맞춰 인물 크기를 정하고 스티커로 만든다. (이미지, 중심 y)"""
+    bleed = cut.info.get("bleed", False) or style == "close"
     if style == "close":  # 상반신 확대
         cut = cut.crop((0, 0, cut.width, max(1, round(cut.height * .5))))
         scale, cy = min(1180 / cut.width, 1600 / cut.height), HEIGHT * .58
@@ -127,12 +189,15 @@ def pose_layer(cut, style):
     layer = sticker(cut)
     if style == "tilt":
         layer = layer.rotate(11, expand=True, resample=Image.BICUBIC)
+    cy = center_y(layer.height, cy, bleed)
+    if bleed and style == "tilt":
+        cy += 110
     return layer, cy
 
 
-def make_remover():
+def make_remover(model):
     from rembg import new_session, remove
-    session = new_session("u2net_human_seg")
+    session = new_session(model)
     return lambda img: remove(img, session=session, post_process_mask=True).convert("RGBA")
 
 
@@ -154,30 +219,48 @@ def load_shot(path, remove, seconds, fps=12):
     for c in cuts[1:]:
         union = ImageChops.lighter(union, c.getchannel("A"))
     box = union.point(lambda a: 255 if a > 40 else 0).getbbox()
-    return [c.crop(box) for c in cuts]
+    bleed = box[3] >= cuts[0].height - 4
+    out = [c.crop(box) for c in cuts]
+    for c in out:
+        c.info["bleed"] = bleed
+    return out
 
 
 def render(shots, args, write):
     color, font = args.color, args.font
     counts = frame_counts(len(shots), args.bpm, args.beats, args.fps)
-    backgrounds = [background(i, color) for i in range(6)]
+    paint = cute_background if args.cute else background
+    backgrounds = [paint(i, color) for i in range(6)]
 
     for i, (cuts, n) in enumerate(zip(shots, counts)):
         style = shot_style(i)
+        if args.cute and style == "close":  # 확대하면 효과음이 얼굴을 가린다
+            style = "full"
         layers = [pose_layer(c, style) for c in cuts]
         sfx = None
-        if args.sfx and i % 2 == 0:
-            sfx = word(args.sfx[(i // 2) % len(args.sfx)], 250, font, color,
-                       -10 if i % 4 == 0 else 12)
+        every = 1 if args.cute else 2
+        if args.sfx and i % every == 0:
+            sfx = word(args.sfx[(i // every) % len(args.sfx)], 230, font, color,
+                       -9 if i % 2 == 0 else 9)
+            if sfx.width > 920:  # 긴 글자는 화면에 맞춘다
+                sfx = sfx.resize((920, round(sfx.height * 920 / sfx.width)), Image.LANCZOS)
         for f in range(n):
             layer, cy = layers[min(len(layers) - 1, f * 12 // args.fps)]
             pop = 1 + .14 * max(0, 1 - f / 4) + .03 * f / n  # 튀어나온 뒤 천천히 확대
             canvas = backgrounds[i % 6].copy()
             paste_center(canvas, layer, WIDTH / 2, cy, pop)
+            if args.cute:
+                sprinkle(canvas, i, f, color)
             if sfx:
                 shake = 12 if f < 5 and f % 2 else 0
-                y = HEIGHT * (.78 if i % 4 == 0 else .17)
-                paste_center(canvas, sfx, WIDTH * .42 + shake, y, max(1, 1.5 - f * .12))
+                if args.cute:  # 얼굴을 가리지 않게 아래쪽
+                    x, y = WIDTH * (.42 if i % 2 == 0 else .58), HEIGHT * .84
+                else:
+                    x, y = WIDTH * .42, HEIGHT * (.78 if i % 4 == 0 else .17)
+                scale = max(1, 1.5 - f * .12)
+                scale = min(scale, WIDTH / sfx.width)
+                x = min(max(x, sfx.width * scale / 2), WIDTH - sfx.width * scale / 2)
+                paste_center(canvas, sfx, x + shake, y, scale)
             write(canvas)
 
     # 분신: 뒤에서부터 하나씩 쌓인다
@@ -190,7 +273,7 @@ def render(shots, args, write):
         clones.append(layer.resize((round(layer.width * s), round(layer.height * s)),
                                    Image.LANCZOS))
     rumble = word(args.rumble, 200, font, color, 8)
-    stacked = background(1, color)
+    stacked = paint(1, color)
     for i, ((x, y, _), clone) in enumerate(zip(spots, clones)):
         paste_center(stacked, clone, x, y)
         for f in range(3):
@@ -204,19 +287,24 @@ def render(shots, args, write):
 
     # 제목: 글자가 하나씩 뜬다
     hero, _ = pose_layer(shots[-1][0], "full")
-    letters = [c for c in args.title if not c.isspace()]
-    words = [word(c, 360, font, color, random.Random(i).randint(-8, 8))
+    spaced = len(args.title.split()) > 1
+    letters = args.title.split() if spaced else [c for c in args.title if not c.isspace()]
+    words = [word(c, 330 if spaced else 360, font, color, random.Random(i).randint(-8, 8))
              for i, c in enumerate(letters)]
     step = max(1, min(6, args.fps // max(1, len(words))))
     total = max(round(args.fps * 1.4), step * len(words) + args.fps // 2)
-    bg = Image.new("RGB", (WIDTH, HEIGHT), (250, 248, 253))
+    bg = paint(3, color) if args.cute else Image.new("RGB", (WIDTH, HEIGHT), (250, 248, 253))
     for f in range(total):
         canvas = bg.copy()
         paste_center(canvas, hero, WIDTH / 2, HEIGHT * .52, .85 + .05 * f / total)
+        if args.cute:
+            sprinkle(canvas, 99, f, color)
         for i, w in enumerate(words[:f // step + 1]):
             y = 320 + i * min(520, 1300 / max(1, len(words) - 1))
-            paste_center(canvas, w, 230 if i % 2 == 0 else 850, y,
-                         max(1, 1.4 - (f - i * step) * .1))
+            x = 230 if i % 2 == 0 else 850
+            if spaced:
+                x, y = WIDTH / 2, 230 + i * 1430 / max(1, len(words) - 1)
+            paste_center(canvas, w, x, y, max(1, 1.4 - (f - i * step) * .1))
         write(canvas)
 
 
@@ -234,7 +322,10 @@ def main():
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--music", help="배경 음악 파일")
     ap.add_argument("--intro", help="앞에 붙일 영상 (예: hand_window.py 결과)")
-    ap.add_argument("--font", help="한글이 되는 글꼴 파일")
+    ap.add_argument("--font", help="효과음에 쓸 글꼴 파일")
+    ap.add_argument("--cute", action="store_true", help="파스텔·하트·반짝이 스타일")
+    ap.add_argument("--model", default="u2net_human_seg",
+                    help="rembg 모델. 손에 든 물건이 지워지면 isnet-general-use")
     args = ap.parse_args()
 
     if not shutil.which("ffmpeg"):
@@ -254,7 +345,10 @@ def main():
     if not files:
         ap.error("폴더에 사진이나 영상이 없습니다")
 
-    remove = make_remover()
+    if args.cute:
+        global INK
+        INK = (112, 48, 96)
+    remove = make_remover(args.model)
     seconds = 60 / args.bpm * args.beats
     shots = []
     for i, path in enumerate(files, 1):

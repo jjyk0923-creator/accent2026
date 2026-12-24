@@ -1,7 +1,7 @@
 import numpy as np
 from PIL import Image
 
-from pose_shift import frame_counts, parse_color, shot_style, sticker, trim
+from pose_shift import center_y, frame_counts, parse_color, shot_style, sticker, trim
 
 
 def cutout():
@@ -35,3 +35,8 @@ def test_shot_styles_cycle_and_start_full():
 
 def test_parse_color():
     assert parse_color("#7B4DDB") == (123, 77, 219)
+
+
+def test_cropped_pose_sits_on_bottom_edge():
+    assert center_y(1000, 960, bleed=False) == 960
+    assert center_y(1000, 960, bleed=True) + 500 > 1920
