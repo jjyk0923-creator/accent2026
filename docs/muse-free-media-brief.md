@@ -64,7 +64,7 @@ npm run dev                  # http://127.0.0.1:3000
 
 ## 4. 작업 방식
 
-- `main`에서 `muse/free-media-improvements` 브랜치를 만들어 작업합니다. `main`에 직접 푸시하지 않습니다.
+- 기본 브랜치 `ccr-d967d0d9-bqi5yt`에서 `muse/free-media-improvements` 브랜치를 만들어 작업합니다. 기본 브랜치에 직접 푸시하지 않습니다.
 - 항목 하나당 커밋 하나로 하고, 동작이 바뀌면 테스트를 함께 추가합니다.
 - 커밋 전에 `npm test`, `npm run typecheck`, `npm run build`를 실행합니다.
 
